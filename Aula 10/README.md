@@ -227,7 +227,125 @@ Repare que o **contador** do laço também é usado **dentro do cálculo**. Em c
 
 ---
 
-# 5. Atividade 1 — Contagem regressiva para partida do robô
+# 5. Exemplo 3 — Monitoramento de temperatura e umidade
+
+Em uma **sala de armazenamento**, um sensor faz várias leituras de **temperatura** e **umidade**. Os valores permitidos são:
+
+- **Temperatura:** maior ou igual a **18 °C** **E** menor ou igual a **22 °C**;
+- **Umidade:** maior ou igual a **75 %** **E** menor ou igual a **90 %**.
+
+Faça um programa que leia a **quantidade de leituras** e, em seguida, leia a **temperatura** e a **umidade** de cada leitura, informando se cada uma delas está **DENTRO** ou **FORA** do permitido.
+
+### Exemplo de execução
+
+```text
+Digite a quantidade de leituras: 3
+
+Leitura 1
+Temperatura (C): 20
+Umidade (%): 80
+Temperatura: DENTRO do permitido
+Umidade: DENTRO do permitido
+
+Leitura 2
+Temperatura (C): 25
+Umidade (%): 85
+Temperatura: FORA do permitido
+Umidade: DENTRO do permitido
+
+Leitura 3
+Temperatura (C): 18
+Umidade (%): 70
+Temperatura: DENTRO do permitido
+Umidade: FORA do permitido
+```
+
+### Regra
+
+```text
+Temperatura >= 18  E  Temperatura <= 22   →  DENTRO
+Caso contrário                            →  FORA
+
+Umidade >= 75  E  Umidade <= 90           →  DENTRO
+Caso contrário                            →  FORA
+```
+
+### Código base
+
+```c
+#include <stdio.h>
+
+int main() {
+
+    int quantidade;
+    int i;
+    float temperatura;
+    float umidade;
+
+    printf("Digite a quantidade de leituras: ");
+    scanf("%d", &quantidade);
+
+    for ( ;  ;  ) {
+
+        printf("\nLeitura %d\n", i);
+
+        printf("Temperatura (C): ");
+        scanf("%f", &temperatura);
+
+        printf("Umidade (%%): ");
+        scanf("%f", &umidade);
+
+        if ( ) {
+            printf("Temperatura: DENTRO do permitido\n");
+        } else {
+            printf("Temperatura: FORA do permitido\n");
+        }
+
+        if ( ) {
+            printf("Umidade: DENTRO do permitido\n");
+        } else {
+            printf("Umidade: FORA do permitido\n");
+        }
+    }
+
+    return 0;
+}
+```
+
+### Observe
+
+O laço repete **uma vez para cada leitura**:
+
+```c
+for (i = 1; i <= quantidade; i++)
+```
+
+Dentro do laço, cada grandeza é verificada **separadamente**, com o operador **E (`&&`)** para conferir se o valor está entre o mínimo e o máximo:
+
+```c
+if (temperatura >= 18 && temperatura <= 22)
+```
+
+```c
+if (umidade >= 75 && umidade <= 90)
+```
+
+| Leitura | Temperatura | Faixa 18–22? | Umidade | Faixa 75–90? |
+|---|---|---|---|---|
+| 1 | 20 | DENTRO | 80 | DENTRO |
+| 2 | 25 | FORA | 85 | DENTRO |
+| 3 | 18 | DENTRO | 70 | FORA |
+
+> **Dica:** no `printf`, para mostrar o símbolo `%` na tela usamos `%%`, pois `%` sozinho é usado para formatar valores (como `%d` e `%f`).
+
+### Para pensar
+
+- O valor **18** está dentro ou fora do permitido? E o valor **22**? Por quê?
+- Como mostrar uma mensagem **AMBIENTE OK** apenas quando a temperatura **E** a umidade estiverem dentro do permitido ao mesmo tempo?
+
+---
+
+# 6. Atividade 1 — Contagem regressiva para partida do robô
 
 Antes de iniciar o ciclo de trabalho, um **braço robótico** executa uma contagem regressiva de segurança, avisando os operadores para se afastarem da célula.
 
@@ -275,7 +393,7 @@ Ele deve aumentar (i++) ou diminuir (i--)?
 
 ---
 
-# 6. Atividade 2 — Inspeção de peças na esteira
+# 7. Atividade 2 — Inspeção de peças na esteira
 
 Em uma linha de produção, as peças passam por uma **balança** antes da embalagem. Uma peça é considerada **APROVADA** quando o seu peso estiver:
 
