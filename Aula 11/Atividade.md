@@ -300,11 +300,7 @@ Você também pode criar o seu próprio jogo, desde que:
 
 Envie:
 
-1. Entradas, processamento, repetição/condições e saídas;
-2. Algoritmo;
-3. Fluxograma;
-4. Código em C;
-5. Print da execução de pelo menos **2 testes**.
+1. Código em C
 
 O professor poderá pedir que você **explique o seu código**.
 
